@@ -1,0 +1,38 @@
+name: Docs Quality
+
+on:
+  push:
+    paths:
+      - 'README.md'
+      - 'docs/**'
+      - '.github/workflows/docs.yml'
+      - 'CONTRIBUTING.md'
+      - 'SECURITY.md'
+  pull_request:
+    paths:
+      - 'README.md'
+      - 'docs/**'
+      - '.github/workflows/docs.yml'
+      - 'CONTRIBUTING.md'
+      - 'SECURITY.md'
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ensure required docs exist
+        run: |
+          test -s README.md
+          test -s docs/ARCHITECTURE.md
+          test -s docs/OPERATIONS.md
+          test -s CONTRIBUTING.md
+          test -s SECURITY.md
+
+      - name: Ensure README sections
+        run: |
+          grep -q '^## Features' README.md
+          grep -q '^## Quick start' README.md
+          grep -q '^## Documentation' README.md

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering Journal"
+  short_description: "Sync Claude + Codex logs into daily journals."
+  default_prompt: "Use $engineering-journal to sync local logs and generate today's engineering journal."

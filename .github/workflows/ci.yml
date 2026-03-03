@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Python syntax check
+        run: |
+          python -m py_compile sync-universal-logs.py sync-native-logs.py summary.py
+
+      - name: Shell syntax check
+        run: |
+          bash -n install.sh
+
+      - name: Smoke stats command
+        run: |
+          python sync-universal-logs.py --stats > /dev/null
+
+      - name: Smoke summary help
+        run: |
+          python summary.py --help > /dev/null
+
+      - name: Validate skill files exist
+        run: |
+          test -f skills/engineering-journal/SKILL.md
+          test -f skills/engineering-journal/agents/openai.yaml

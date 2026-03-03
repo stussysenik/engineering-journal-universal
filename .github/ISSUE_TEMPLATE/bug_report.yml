@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a defect in sync, summary, installer, or skill behavior
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Describe the problem and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Reproduction steps
+      description: Add exact commands and environment details.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Relevant output
+      description: Paste terminal output or traceback.
